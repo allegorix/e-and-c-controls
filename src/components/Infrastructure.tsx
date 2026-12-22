@@ -1,87 +1,51 @@
-import React, { useState } from 'react';
-import { INFRASTRUCTURE_TOOLS } from '../data/companyData';
-import { ShieldCheck, Wrench, Gauge, Cpu, CheckCircle2, Zap } from 'lucide-react';
+import React from 'react';
+import { INFRASTRUCTURE_ITEMS } from '../data/companyData';
+import { Workflow, Box, Gauge, ShieldCheck } from 'lucide-react';
 
 export const Infrastructure: React.FC = () => {
-  const [selectedTab, setSelectedTab] = useState<string>('All');
-
-  const categories = ['All', 'Cable Laying', 'Transformer Handling', 'Testing Instruments', 'Safety Equipment'];
-
-  const filteredTools = INFRASTRUCTURE_TOOLS.filter(
-    (t) => selectedTab === 'All' || t.category === selectedTab
-  );
+  const getIcon = (name: string) => {
+    const cls = 'w-5 h-5 text-[#ff9b3d] stroke-[1.4]';
+    switch (name) {
+      case 'Workflow':
+        return <Workflow className={cls} />;
+      case 'Box':
+        return <Box className={cls} />;
+      case 'Gauge':
+        return <Gauge className={cls} />;
+      case 'ShieldCheck':
+      default:
+        return <ShieldCheck className={cls} />;
+    }
+  };
 
   return (
-    <section id="infrastructure" className="py-20 bg-slate-50/60 relative border-t border-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-950/80 border border-blue-200 text-orange-300 text-xs font-semibold">
-            <Wrench className="w-3.5 h-3.5 text-blue-600" />
-            <span>4. Machinery, Tools & Testing Instruments</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            High-Voltage Field Equipment & Vault
+    <section
+      id="infrastructure"
+      className="scroll-mt-16 py-24 lg:py-28 border-t border-white/[0.08]"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
+        <div className="space-y-4">
+          <h2 className="text-3xl sm:text-5xl font-light uppercase tracking-[0.04em] leading-[1.1] text-[#eef3f8]">
+            Infrastructure &amp; <span className="text-[#8fa2b8]">Resources</span>
           </h2>
-          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
-            Equipped with state-of-the-art diagnostic testing instruments, heavy transformer oil
-            plants, and certified high-voltage safety gear for seamless project execution.
-          </p>
+          <div className="w-8 h-px bg-[#ff9b3d]/75" />
         </div>
 
-        {/* Category Selector */}
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedTab(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
-                selectedTab === cat
-                  ? 'bg-orange-400 text-slate-950 shadow-lg shadow-sm font-bold'
-                  : 'bg-white shadow-md border border-gray-100 border border-slate-200 text-slate-600 hover:text-white'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Grid of Equipment */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTools.map((tool) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {INFRASTRUCTURE_ITEMS.map((item, idx) => (
             <div
-              key={tool.id}
-              className="p-6 rounded-2xl bg-white shadow-md border border-gray-100 border border-slate-200 hover:border-orange-500/40 hover:bg-slate-50 border border-slate-200 shadow-sm transition-all duration-300 flex flex-col justify-between group shadow-xl space-y-4"
+              key={item.id}
+              className="glass-card p-8 space-y-7"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-50 text-blue-600 border border-blue-200">
-                    {tool.category}
-                  </span>
-                  {tool.isComplianceRequired && (
-                    <span className="flex items-center gap-1 text-[10px] text-blue-600 font-semibold">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      NABL / IS Calibrated
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="text-lg font-bold text-slate-900 group-hover:text-orange-300 transition">
-                  {tool.name}
-                </h3>
-
-                <div className="p-3 rounded-xl bg-white shadow-md border border-gray-100 border border-slate-200 text-xs space-y-1">
-                  <p className="font-semibold text-slate-500 uppercase text-[10px]">Technical Spec:</p>
-                  <p className="text-slate-800 font-mono text-[11px]">{tool.specifications}</p>
-                </div>
-
-                <p className="text-xs text-slate-500 leading-relaxed">{tool.purpose}</p>
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#7f91a6] tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                {getIcon(item.iconName)}
               </div>
-
-              <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500 font-medium">
-                <span>Status: Site Ready</span>
-                <span className="text-blue-600 font-mono">Verified</span>
-              </div>
+              <h3 className="text-base font-light text-[#eef3f8] leading-relaxed">
+                {item.name}
+              </h3>
             </div>
           ))}
         </div>

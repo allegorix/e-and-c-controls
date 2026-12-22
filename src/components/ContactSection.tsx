@@ -1,229 +1,314 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send, CheckCircle2, ShieldCheck, Clock, Zap } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { Phone, MapPin, ArrowUpRight, ArrowRight, Check, Copy } from 'lucide-react';
+import { COMPANY_INFO, EXPERTISE_LIST } from '../data/companyData';
 
 export const ContactSection: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     company: '',
     phone: '',
     email: '',
-    scope: 'EHT Substation',
+    scope: EXPERTISE_LIST[0].title,
     message: '',
   });
 
+  const buildInquiryMessage = () => {
+    const lines = [
+      `New Project Inquiry — ${COMPANY_INFO.name}`,
+      `Name: ${formData.name}`,
+      `Company: ${formData.company}`,
+      `Phone: ${formData.phone}`,
+      formData.email ? `Email: ${formData.email}` : null,
+      `Type of Work: ${formData.scope}`,
+      formData.message ? `Details: ${formData.message}` : null,
+    ].filter(Boolean);
+    return lines.join('\n');
+  };
+
+  const whatsappUrl = `https://wa.me/919447115701?text=${encodeURIComponent(buildInquiryMessage())}`;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
-    confetti({
-      particleCount: 100,
-      spread: 80,
-      origin: { y: 0.6 },
-      colors: ['#00f5a0', '#00d2ff', '#a855f7'],
-    });
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(buildInquiryMessage());
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <section id="contact" className="py-20 relative bg-slate-50/80 border-t border-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-950/80 border border-blue-200 text-orange-300 text-xs font-semibold">
-            <Mail className="w-3.5 h-3.5 text-blue-600" />
-            <span>Turnkey Project Inquiries</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Connect With Our Engineering Team
+    <section
+      id="contact"
+      className="scroll-mt-16 py-24 lg:py-28 border-t border-white/[0.08]"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
+        <div className="space-y-4">
+          <h2 className="text-3xl sm:text-5xl font-light uppercase tracking-[0.04em] leading-[1.1] text-[#eef3f8]">
+            Contact <span className="text-[#8fa2b8]">Us</span>
           </h2>
-          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
-            Ready to initiate single-line drawings, substation erection, or annual maintenance
-            audits? Send your inquiry or request a site visit.
-          </p>
+          <div className="w-8 h-px bg-[#ff9b3d]/75" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Contact Details Card */}
-          <div className="lg:col-span-5 p-8 rounded-3xl bg-white shadow-md border border-gray-100 border border-blue-200 backdrop-blur-xl space-y-6 shadow-2xl">
-            <div>
-              <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">
-                Headquarters & Contracting Office
-              </span>
-              <h3 className="text-2xl font-black text-slate-900 mt-1">E & C Controls</h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Class-1 Licensed Electrical Contracting Firm
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Glass Details Panel */}
+          <div className="lg:col-span-5 glass-panel p-8 sm:p-10 space-y-9 flex flex-col justify-center">
+            <div className="space-y-3 pb-8 border-b border-white/[0.12]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9eb0c4]">
+                Address
               </p>
-            </div>
-
-            <div className="space-y-4 text-xs">
-              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white shadow-md border border-gray-100 border border-slate-200">
-                <MapPin className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold text-slate-900">Central Operations Office</p>
-                  <p className="text-slate-600 mt-0.5">
-                    Substation House, Main Highway Corridor, Trivandrum - Alappuzha Region, Kerala, India
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-[#ff9b3d] shrink-0 mt-1 stroke-[1.5]" aria-hidden="true" />
+                <div className="space-y-3">
+                  <p className="text-base font-light text-[#eef3f8] leading-relaxed">
+                    {COMPANY_INFO.name}
+                    <br />
+                    {COMPANY_INFO.address}
                   </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white shadow-md border border-gray-100 border border-slate-200">
-                <Phone className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold text-slate-900">Chief Engineer Direct Lines</p>
-                  <p className="text-orange-300 font-mono mt-0.5">+91 98470 XXXXX / +91 484 2XXXXXX</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white shadow-md border border-gray-100 border border-slate-200">
-                <Mail className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold text-slate-900">Project Tenders & RFQs</p>
-                  <p className="text-cyan-300 font-mono mt-0.5">projects@eccontrols.in</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white shadow-md border border-gray-100 border border-slate-200">
-                <ShieldCheck className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold text-slate-900">Electrical Inspectorate License</p>
-                  <p className="text-purple-300 font-mono mt-0.5">Class-1 EHT / HT / LT Validated</p>
+                  <a
+                    href={COMPANY_INFO.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#ff9b3d] hover:text-[#ffc282] border-b border-[#ff9b3d]/45 pb-0.5 transition-colors"
+                  >
+                    <span>Open in Google Maps</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-orange-950/40 border border-blue-200 flex items-center gap-3 text-xs text-orange-200">
-              <Clock className="w-5 h-5 text-blue-600 shrink-0" />
-              <span>24/7 Technical Response & Breakdown Hotline for AMC Contract Holders</span>
+            <div className="space-y-3">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9eb0c4]">
+                Phone
+              </p>
+              <div className="flex items-start gap-3">
+                <Phone className="w-4 h-4 text-[#ff9b3d] shrink-0 mt-1.5 stroke-[1.5]" aria-hidden="true" />
+                <div className="flex flex-col gap-1.5">
+                  {COMPANY_INFO.phones.map((p) => (
+                    <a
+                      key={p.tel}
+                      href={`tel:${p.tel}`}
+                      className="text-lg font-light text-[#eef3f8] hover:text-[#ff9b3d] tabular-nums transition-colors"
+                    >
+                      {p.display}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Inquiry Form */}
-          <div className="lg:col-span-7 p-8 rounded-3xl bg-white shadow-md border border-gray-100 border border-slate-200 backdrop-blur-xl shadow-2xl">
+          {/* Glass Inquiry Form (delivers directly via WhatsApp) */}
+          <div className="lg:col-span-7 hud-frame glass-panel p-8 sm:p-10">
             {!submitted ? (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="text-xl font-extrabold text-slate-900 mb-2">Send Project Inquiry</h3>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <form onSubmit={handleSubmit} className="space-y-7">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    <label
+                      htmlFor="contact-name"
+                      className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#9eb0c4] mb-2"
+                    >
                       Full Name *
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
+                      autoComplete="name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Er. Suresh Kumar"
-                      className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:border-orange-500"
+                      placeholder="Your name"
+                      className="w-full py-2.5 bg-transparent border-b border-white/[0.2] text-sm font-light text-[#eef3f8] placeholder-[#687a90] focus:outline-none focus:border-[#ff9b3d] transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    <label
+                      htmlFor="contact-company"
+                      className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#9eb0c4] mb-2"
+                    >
                       Company / Organization *
                     </label>
                     <input
+                      id="contact-company"
                       type="text"
                       required
+                      autoComplete="organization"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      placeholder="e.g. Infrastructure Developers Ltd"
-                      className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:border-orange-500"
+                      placeholder="Company name"
+                      className="w-full py-2.5 bg-transparent border-b border-white/[0.2] text-sm font-light text-[#eef3f8] placeholder-[#687a90] focus:outline-none focus:border-[#ff9b3d] transition-colors"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    <label
+                      htmlFor="contact-phone"
+                      className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#9eb0c4] mb-2"
+                    >
                       Phone Number *
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       required
+                      autoComplete="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+91 98765 43210"
-                      className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:border-orange-500"
+                      placeholder="Phone number"
+                      className="w-full py-2.5 bg-transparent border-b border-white/[0.2] text-sm font-light text-[#eef3f8] placeholder-[#687a90] focus:outline-none focus:border-[#ff9b3d] transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">
-                      Email Address *
+                    <label
+                      htmlFor="contact-email"
+                      className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#9eb0c4] mb-2"
+                    >
+                      Email Address
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
-                      required
+                      autoComplete="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="suresh@company.com"
-                      className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:border-orange-500"
+                      placeholder="Email address"
+                      className="w-full py-2.5 bg-transparent border-b border-white/[0.2] text-sm font-light text-[#eef3f8] placeholder-[#687a90] focus:outline-none focus:border-[#ff9b3d] transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
-                    Primary Electrical Scope
+                  <label
+                    htmlFor="contact-scope"
+                    className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#9eb0c4] mb-2"
+                  >
+                    Type of Work
                   </label>
                   <select
+                    id="contact-scope"
                     value={formData.scope}
                     onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
-                    className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-orange-500"
+                    className="w-full py-2.5 bg-transparent border-b border-white/[0.2] text-sm font-light text-[#eef3f8] focus:outline-none focus:border-[#ff9b3d] transition-colors"
                   >
-                    <option value="EHT Substation">EHT Substation (110kV / 66kV / 33kV)</option>
-                    <option value="HT / LT Industrial">HT & LT Industrial Electrification</option>
-                    <option value="Transformer Commissioning">Transformer Erection & Oil Testing</option>
-                    <option value="DG Synchronization">DG Set Installation & AMF Sync</option>
-                    <option value="Annual Maintenance Contract">Annual Service Contract (AMC)</option>
+                    {EXPERTISE_LIST.map((item) => (
+                      <option key={item.id} value={item.title} className="bg-[#121b27] text-[#eef3f8]">
+                        {item.title}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
-                    Project Details & Site Requirements
+                  <label
+                    htmlFor="contact-details"
+                    className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#9eb0c4] mb-2"
+                  >
+                    Details
                   </label>
                   <textarea
-                    rows={4}
+                    id="contact-details"
+                    rows={3}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Describe load capacity, site location, timeline, or tender specifications..."
-                    className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:border-orange-500"
+                    placeholder="Describe your electrical work requirements..."
+                    className="w-full py-2.5 bg-transparent border-b border-white/[0.2] text-sm font-light text-[#eef3f8] placeholder-[#687a90] focus:outline-none focus:border-[#ff9b3d] transition-colors resize-none"
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  id="btn-submit-contact"
-                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-400 to-orange-400 text-slate-950 font-extrabold text-xs shadow-xl shadow-sm hover:brightness-110 transition flex items-center justify-center gap-2"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>Submit Project Inquiry To Engineering Team</span>
-                </button>
+                <div className="pt-2 flex flex-wrap items-center gap-6">
+                  <button
+                    type="submit"
+                    id="btn-submit-contact"
+                    className="hud-frame inline-flex items-center gap-6 px-7 py-3.5 border border-white/30 bg-white/[0.04] hover:border-[#ff9b3d] hover:bg-[#ff9b3d]/12 font-mono text-[11px] uppercase tracking-[0.22em] text-[#eef3f8] transition-colors cursor-pointer"
+                  >
+                    <span>Send via WhatsApp</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#ff9b3d]" aria-hidden="true" />
+                  </button>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7f91a6]">
+                    Opens pre-filled message to +91-9447115701
+                  </span>
+                </div>
               </form>
             ) : (
-              <div className="py-12 text-center space-y-6">
-                <div className="w-16 h-16 rounded-3xl bg-orange-500/20 border border-orange-400/40 text-blue-600 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-10 h-10" />
+              <div className="py-10 space-y-6">
+                <div className="w-10 h-10 border border-[#ff9b3d]/60 bg-[#ff9b3d]/10 text-[#ff9b3d] flex items-center justify-center">
+                  <Check className="w-5 h-5 stroke-[1.5]" aria-hidden="true" />
                 </div>
-                <div>
-                  <h4 className="text-2xl font-black text-slate-900">Inquiry Received</h4>
-                  <p className="text-slate-600 text-sm mt-2 max-w-md mx-auto">
-                    Thank you, <span className="text-blue-600 font-bold">{formData.name}</span>.
-                    Our technical engineering team has logged your query for{' '}
-                    <span className="text-blue-600 font-bold">{formData.scope}</span> and will reach out
-                    within 24 hours.
+                <div className="space-y-2">
+                  <h4 className="text-2xl font-light uppercase tracking-[0.04em] text-[#eef3f8]">
+                    Inquiry Ready to Send
+                  </h4>
+                  <p className="text-sm font-light text-[#b8c6d6] max-w-md leading-relaxed">
+                    WhatsApp has been opened with your inquiry for{' '}
+                    <span className="text-[#ff9b3d]">{formData.scope}</span>. If it did not open, use the buttons below.
                   </p>
                 </div>
-                <button
-                  onClick={() => setSubmitted(false)}
-                  className="px-6 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-xs hover:text-slate-900"
-                >
-                  Send Another Inquiry
-                </button>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hud-frame inline-flex items-center gap-2 px-5 py-2.5 border border-[#ff9b3d]/55 bg-[#ff9b3d]/10 hover:bg-[#ff9b3d]/20 font-mono text-[10px] uppercase tracking-[0.2em] text-[#ff9b3d] transition-colors"
+                  >
+                    <span>Open WhatsApp</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/[0.18] hover:border-white/40 font-mono text-[10px] uppercase tracking-[0.2em] text-[#c4d0dd] hover:text-[#eef3f8] transition-colors cursor-pointer"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5 text-[#ff9b3d]" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copied ? 'Copied' : 'Copy Message'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9eb0c4] border-b border-white/25 pb-0.5 hover:text-[#eef3f8] transition-colors cursor-pointer"
+                  >
+                    Edit Inquiry
+                  </button>
+                </div>
               </div>
             )}
+          </div>
+        </div>
+
+        {/* Glass-framed Embedded Google Map */}
+        <div className="hud-frame glass-panel overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 sm:px-8 py-4 border-b border-white/[0.12]">
+            <p className="text-sm font-light text-[#eef3f8]">
+              {COMPANY_INFO.addressShort}
+            </p>
+            <a
+              href={COMPANY_INFO.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="btn-open-google-maps"
+              className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#ff9b3d] hover:text-[#ffc282] border border-[#ff9b3d]/45 bg-[#ff9b3d]/5 hover:bg-[#ff9b3d]/15 px-4 py-2 transition-colors shrink-0 self-start sm:self-auto"
+            >
+              <span>Get Directions</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+          <div className="w-full h-80 sm:h-96 bg-[#0e151f]">
+            <iframe
+              title="E&C Controls Location Map"
+              src={COMPANY_INFO.googleMapsEmbedUrl}
+              className="w-full h-full border-0 grayscale-[30%] brightness-[0.9] contrast-[1.05]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
       </div>
