@@ -9,39 +9,38 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenBrochure }) => {
   return (
     <section className="relative min-h-screen flex flex-col justify-between bg-[#0e151f] overflow-hidden">
-      {/* Full-bleed optimized hero image */}
+      {/* Full-bleed optimized substation hero image */}
       <img
         src="./hero-front.jpg"
-        alt=""
+        alt="EHT substation power transformer installation by engineers and crane"
         width={1920}
         height={1080}
         fetchPriority="high"
         decoding="async"
-        aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
       />
 
-      {/* Light readability scrims */}
+      {/* Contrast scrims tuned for bright daytime sky while keeping the transformer & switchyard crisp */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'linear-gradient(90deg, rgba(11,18,28,0.62) 0%, rgba(11,18,28,0.34) 38%, rgba(11,18,28,0.05) 62%, rgba(11,18,28,0.12) 100%)',
+            'linear-gradient(90deg, rgba(11,18,28,0.88) 0%, rgba(11,18,28,0.72) 34%, rgba(11,18,28,0.28) 54%, rgba(11,18,28,0.08) 76%, rgba(11,18,28,0.18) 100%)',
         }}
         aria-hidden="true"
       />
       <div
-        className="absolute inset-x-0 top-0 h-24 pointer-events-none"
+        className="absolute inset-x-0 top-0 h-28 pointer-events-none"
         style={{
-          background: 'linear-gradient(180deg, rgba(11,18,28,0.5) 0%, rgba(11,18,28,0) 100%)',
+          background: 'linear-gradient(180deg, rgba(11,18,28,0.78) 0%, rgba(11,18,28,0.32) 55%, rgba(11,18,28,0) 100%)',
         }}
         aria-hidden="true"
       />
       <div
-        className="absolute inset-x-0 bottom-0 h-36 pointer-events-none"
+        className="absolute inset-x-0 bottom-0 h-40 pointer-events-none"
         style={{
           background:
-            'linear-gradient(0deg, #0e151f 0%, rgba(14,21,31,0.55) 45%, rgba(14,21,31,0) 100%)',
+            'linear-gradient(0deg, #0e151f 0%, rgba(14,21,31,0.72) 45%, rgba(14,21,31,0) 100%)',
         }}
         aria-hidden="true"
       />

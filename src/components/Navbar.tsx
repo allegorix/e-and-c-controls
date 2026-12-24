@@ -44,7 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrochure }) => {
       className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 border-b border-white/[0.14] ${
         scrolled
           ? 'bg-[#0e151f]/95 backdrop-blur-md'
-          : 'bg-[#0e151f]/25 backdrop-blur-[2px]'
+          : 'bg-[#0e151f]/75 backdrop-blur-sm'
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-6">
