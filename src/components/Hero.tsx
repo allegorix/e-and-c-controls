@@ -11,7 +11,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBrochure }) => {
     <section className="relative min-h-screen flex flex-col justify-between bg-[#0e151f] overflow-hidden">
       {/* Full-bleed optimized substation hero image */}
       <img
-        src="./hero-front.jpg"
+        src="./hero-substation.jpg"
         alt="EHT substation power transformer installation by engineers and crane"
         width={1920}
         height={1080}
