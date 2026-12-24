@@ -1,5 +1,5 @@
 import React from 'react';
-import { MAJOR_PROJECTS, OTHER_CLIENTS_AND_SECTORS, COMPANY_INFO } from '../data/companyData';
+import { MAJOR_PROJECTS, OTHER_CLIENTS_AND_SECTORS } from '../data/companyData';
 
 export const Projects: React.FC = () => {
   return (
@@ -9,23 +9,11 @@ export const Projects: React.FC = () => {
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-4">
-            <h2 className="text-3xl sm:text-5xl font-light uppercase tracking-[0.04em] leading-[1.1] text-[#eef3f8]">
-              Major Projects <span className="text-[#8fa2b8]">Executed</span>
-            </h2>
-            <div className="w-8 h-px bg-[#ff9b3d]/75" />
-          </div>
-
-          <div className="hud-frame glass-panel px-6 py-4 md:text-right self-start md:self-auto">
-            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#9eb0c4]">
-              Total Listed Cost
-            </p>
-            <p className="text-3xl font-light text-[#eef3f8] tabular-nums mt-1">
-              ₹{COMPANY_INFO.totalExecutedValueLakhs.toLocaleString('en-IN')}
-              <span className="font-mono text-xs text-[#ff9b3d] ml-2">LAKHS</span>
-            </p>
-          </div>
+        <div className="space-y-4">
+          <h2 className="text-3xl sm:text-5xl font-light uppercase tracking-[0.04em] leading-[1.1] text-[#eef3f8]">
+            Major Projects <span className="text-[#8fa2b8]">Executed</span>
+          </h2>
+          <div className="w-8 h-px bg-[#ff9b3d]/75" />
         </div>
 
         {/* Frosted Glass Project Cards */}

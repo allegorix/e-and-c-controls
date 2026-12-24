@@ -31,8 +31,6 @@ export const COMPANY_INFO = {
     "To execute projects with excellence and professionalism",
     "To maintain long-term relationships with clients"
   ],
-
-  totalExecutedValueLakhs: 2031,
 };
 
 export const EXPERTISE_LIST: ExpertiseItem[] = [
